@@ -71,6 +71,60 @@ var (
 	underscoreRuns       = regexp.MustCompile(`_+`)
 )
 
+// codecToVideoName maps a DASH codecs attribute value to a human-readable video
+// encoding name used by the scene output filename format.
+func codecToVideoName(codec string) string {
+	codec = strings.ToLower(strings.TrimSpace(codec))
+	if strings.HasPrefix(codec, "avc1") || strings.HasPrefix(codec, "avc3") {
+		return "H.264"
+	}
+	if strings.HasPrefix(codec, "hev1") || strings.HasPrefix(codec, "hvc1") {
+		return "H.265"
+	}
+	if strings.HasPrefix(codec, "vp9") || strings.HasPrefix(codec, "vp09") {
+		return "VP9"
+	}
+	if strings.HasPrefix(codec, "av01") {
+		return "AV1"
+	}
+	if codec == "" {
+		return "H.264"
+	}
+	return strings.ToUpper(codec)
+}
+
+// codecToAudioName maps a DASH codecs attribute value to a human-readable audio
+// type name used by the scene output filename format.
+func codecToAudioName(codec string) string {
+	codec = strings.ToLower(strings.TrimSpace(codec))
+	if strings.HasPrefix(codec, "mp4a") {
+		return "AAC2.0"
+	}
+	if strings.HasPrefix(codec, "ac-3") {
+		return "DD5.1"
+	}
+	if strings.HasPrefix(codec, "ec-3") {
+		return "DDP5.1"
+	}
+	if strings.HasPrefix(codec, "opus") {
+		return "Opus2.0"
+	}
+	if codec == "" {
+		return "AAC2.0"
+	}
+	return strings.ToUpper(codec)
+}
+
+// audioLangCode maps a Crunchyroll locale to the 3-letter scene format tag
+// (JPN, ENG, etc.) used by the scene output filename format.
+func audioLangCode(locale string) string {
+	code := languageCodes[locale]
+	if code == "" {
+		code = locale
+	}
+	return strings.ToUpper(code)
+}
+
 // sanitizeFilename replaces characters that cannot appear in a filename with
 // underscores, collapses the resulting runs, and trims trailing spaces and dots
 // that Windows silently strips. Empty input yields "Unknown".

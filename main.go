@@ -23,6 +23,7 @@ var (
 	audioOnly     = flag.Bool("audio-only", false, "Download audio only (no video or subtitles), one file per language in its own folder")
 	subsOnly      = flag.Bool("subs-only", false, "Download subtitles only (no video or audio), one file per language in its own folder")
 	enableCache   = flag.Bool("cache", false, "Cache decrypted video and audio tracks so re-running an episode doesn't download them again")
+	outputNameFormat = flag.String("output-name-format", "default", "Output filename format: \"default\" (series SxxEyy - title [quality].mkv) or \"scene\" (Series.SxxEyy.quality.CR.WEB-DL.audio.audio-codec.video-codec.subs.mkv)")
 )
 
 // backoff spaces out consecutive episode downloads by *downloadDelay. It is
