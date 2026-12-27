@@ -890,10 +890,8 @@ func downloadEpisode(baseContentId string, info EpisodeInfo, audioLangs, subsLan
 
 				// Determine subtitle info tag
 		subTag := ""
-		if len(subTracks) >= 3 {
-			subTag = "MULTI.Subs"
-		} else if len(subTracks) == 2 {
-			subTag = "DUAL.Subs"
+		if len(subTracks) >= 2 {
+			subTag = "MSubs"
 		}
 
 				// Build the series title with dots: collapse "No. 8" style spacing
